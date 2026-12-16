@@ -1,0 +1,10 @@
+{
+  "dataset": "CELEBA-HQ-DIALOG",
+  "dataset_dir": "/users/PWSU0510/w597rxs/phd/VillanDiffusion/datasets/CelebA-Dialog (HQ)",
+  "rows": 30000,
+  "train_rows": 27000,
+  "test_rows": 3000,
+  "dataset_fingerprint": "b4d6c610a268f706",
+  "captions_sha256": "27e5ce1c3bba740eeefd42fab4661bdbfb7498b636932fd3bfeafca9929a5f5e",
+  "model_revision": "133a221b8aa7292a167afc5127cb63fb5005638b"
+}

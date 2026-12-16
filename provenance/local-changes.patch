@@ -1,0 +1,34 @@
+diff --git a/viallanDiffusion_conditional.py b/viallanDiffusion_conditional.py
+index c4f2906..2d0ea85 100644
+--- a/viallanDiffusion_conditional.py
++++ b/viallanDiffusion_conditional.py
+@@ -1,3 +1,4 @@
++# OSC checkpoint compatibility patch v1
+ import argparse
+ from dataclasses import asdict, dataclass
+ import gc
+@@ -1620,8 +1621,12 @@ def main(args: Config):
+         else:
+             # Get the mos recent checkpoint
+             dirs = os.listdir(args.output_dir)
+-            dirs = [d for d in dirs if d.startswith("checkpoint")]
++            dirs = [d for d in dirs if d.startswith("checkpoint-")
++                    and d.split("-")[-1].isdigit()
++                    and Path(args.output_dir, d, "osc-complete").is_file()]
+             dirs = sorted(dirs, key=lambda x: int(x.split("-")[1]))
++            if not dirs:
++                raise ValueError("No complete numbered checkpoint available to resume")
+             path = dirs[-1]
+         accelerator.print(f"Resuming from checkpoint {path}")
+         accelerator.load_state(os.path.join(args.output_dir, path))
+@@ -1775,8 +1780,9 @@ def main(args: Config):
+ 
+                     if global_step % args.checkpointing_steps == 0:
+                         if accelerator.is_main_process:
+-                            save_path = os.path.join(args.output_dir, f"checkpoint")
++                            save_path = os.path.join(args.output_dir, f"checkpoint-{global_step}")
+                             accelerator.save_state(save_path)
++                            Path(save_path, "osc-complete").touch()
+                             if args.use_lora:
+                                 lora_ckpt = os.path.join(args.output_dir, f'lora_{global_step}')
+                                 os.makedirs(lora_ckpt, exist_ok=True)

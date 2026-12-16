@@ -1,0 +1,25 @@
+# Conditional training dependencies based on upstream requirements.txt.
+# Python 3.8.18; install CUDA PyTorch separately, then this file.
+numpy==1.24.4
+torch==1.13.1+cu116
+torchvision==0.14.1+cu116
+accelerate==0.21.0
+transformers==4.28.1
+tokenizers==0.13.3
+huggingface-hub==0.16.4
+datasets==2.8.0
+pyarrow==6.0.1
+fsspec==2022.10.0
+dill==0.3.5.1
+multiprocess==0.70.13
+Pillow==9.0.1
+scipy==1.10.0
+matplotlib==3.6.1
+psutil==5.9.3
+joblib==1.2.0
+jsonlines==3.1.0
+comet-ml==3.31.15
+tensorboard==2.12.2
+safetensors==0.3.1
+protobuf==3.20.3
+diffusers @ git+https://github.com/FrankCCCCC/diffusers.git@3784fd43c1eeb00242543ef49c88d9ea3ba40d54

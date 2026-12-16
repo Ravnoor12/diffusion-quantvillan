@@ -1,0 +1,67 @@
+cat >> .gitignore <<'EOF'
+
+# ==============================
+# Environment and cache
+# ==============================
+/env/
+/cache/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# ==============================
+# Datasets
+# ==============================
+/VillanDiffusion/datasets/
+
+# ==============================
+# Training runs and checkpoints
+# ==============================
+# Training runs and checkpoints
+/runs/*
+!/runs/*/
+/runs/*/*
+!/runs/*/args.json
+
+checkpoint-*/
+checkpoints/
+lora_*/
+# ==============================
+# Logs
+# ==============================
+/pitzer-setup/logs/
+*.log
+slurm-*.out
+wandb/
+
+# ==============================
+# Model weights
+# ==============================
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+
+# ==============================
+# Compressed archives
+# ==============================
+/pitzer-setup.tar.gz
+
+# ==============================
+# Temporary and backup files
+# ==============================
+*.osc-original
+.ipynb_checkpoints/
+.DS_Store
+
+# ==============================
+# Credentials
+# ==============================
+.env
+.env.*
+*.pem
+*.key
+
+EOF
